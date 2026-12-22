@@ -40,6 +40,7 @@ SSH from Windows → Ubuntu
 ------------
 pwd = present work dir
 ls  = list file  
+ls -lh file.txt  = check file all detail 
 cd  = change dir
 mkdir = create dir
 touch =  create file 
@@ -52,6 +53,10 @@ head   = see top level user details
 tail   =  see low level  detail 
 find   = find the file 
 grep   =  find a particular word or pattern
+grep "error" applicatio.log  = grep use application log 
+grep -i "failed" jenkins.log   = check jenkin log 
+sudo grep -i "error" /var/log/nginx/error.log  = nginx error find 
+tail -f /var/log/syslog | grep -i "error" = live logs mein error 
 grep -r "error" /var/log/
 grep -c "error" app.log
 sort = put data in order , alphabetically A-Z
@@ -155,7 +160,9 @@ ss -tuln
 ping = Is the machine reachable
 curl = It is commonly used to send requests to websites and APIs
 curl https://google.com = Test a website
-
+curl -i https://google.com   = check webside and header 
+curl -O https://example.com/file.zip  = webside download
+curl -o myfile.html https://example.com
 curl -I https://google.com = Check only HTTP headers
 HTTP/2 200   = 200 meanse request success full
 content-type: text/html
