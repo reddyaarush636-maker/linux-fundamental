@@ -23,6 +23,15 @@ Practice IP configuration
 Ping between machines = Packet Internet Groper
 SSH from Windows → Ubuntu
 
+IF ANY ISSUE FOR UBUNTU FIRST RESET DATE TIME 
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+timedatectl
+sudo timedatectl set-timezone Asia/Kolkata
+sudo timedatectl set-ntp true
+date
+
+
+
 🟢 Phase 1 — Linux ⭐⭐⭐⭐⭐ {3 WEEKS}
 1. Linux filesystem
 /
@@ -118,6 +127,9 @@ systemctl = servise manager  in linux
 ***************
 systemctl status nginx || sudo systemctl start nginx || sudo systemctl stop nginx || sudo systemctl restart nginx
 sudo systemctl enable nginx  || sudo systemctl disable nginx
+systemctl list-units --type=service --state=running  = check how many servise running
+systemctl list-units --type=service --all            = chech all services
+systemctl list-units --type=service --state=failed   = check stop services
 
 job = See background jobs || fg→ Bring to foreground  || bg→ Run in background || nice→ Set priority || renice→ Change priority
 
