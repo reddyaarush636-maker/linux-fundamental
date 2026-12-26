@@ -39,7 +39,34 @@ print("Port:", server_port)
 
 
 2.IF   =  Check a condition
+******************************************************
+if का मतलब होता है अगर (यदि)।
+
+जब हमें किसी condition के आधार पर फैसला लेना होता है, तब हम Python में if का इस्तेमाल करते हैं।
+
+Daily Life Example:
+
+मान लीजिए:
+- अगर बारिश हो रही है → छाता लेकर जाओ।
+- अगर बारिश नहीं हो रही है → छाता मत लेकर जाओ।
+यही काम Python में if-else करता है।
 ------------
+मान लीजिए आपके पास ₹500 हैं।
+
+अगर पैसे ₹500 या उससे ज्यादा हैं तो Shopping कर सकते हैं, नहीं तो नहीं।
+nano  shopping.py
+money = 300
+
+if money >= 500:
+    print("You can go shopping")
+
+else:
+    print("You cannot go shopping")
+
+python3 shopping.py
+
+-----------------------------------------------------
+
 vim if.sh
 age=20
 
@@ -78,21 +105,50 @@ fi
 ./else.sh
 
 4. for loop   = for is used when you want to repeat something for a known list/range
+***********************************************************************************
+Python में for loop का इस्तेमाल किसी काम को बार-बार (Repeat) करने के लिए किया जाता है।
+
+आसान भाषा में: 
+मान लीजिए आपको 1 से 5 तक नंबर प्रिंट करने हैं। अगर आप हर नंबर के लिए अलग-अलग print() लिखेंगे, तो बहुत समय लगेगा।
+लेकिन for loop से एक ही कोड में सभी नंबर प्रिंट कर सकते हैं।
 ------------------------
 for i in 1 2 3 4 5
 do
     echo "Number: $i"
 done
 ./loop.sh
-
+-----------------------------------------
 for i in {1..5}
 do
     echo "Number: $i"
 done
 
 ./loop.sh
+-----------------------------------------
+for i in range(1, 6):
+    print(i)
+
+अब इसको समझिए:
+- for = Loop चलाने के लिए।
+- i = Variable (जिसमें हर बार नई value आती है)।
+- range(1, 6) = 1 से 5 तक नंबर देना।
+- print(i) = हर नंबर को स्क्रीन पर दिखाना।
+ध्यान दें: range(1, 6) में 6 प्रिंट नहीं होगा।   
+------------------------------------------------------
+
+names = ["Aarush", "Rahul", "Ravi", "Amit", "Rohan"]
+
+for name in names:
+    print(name)
+
+
 
 5. while loop  = Keep doing something while a condition is TRUE
+***********************************************************************
+
+STEP - Python में while loop का इस्तेमाल किसी काम को बार-बार करने के लिए होता है, जब तक दी गई condition TRUE रहती है।
+आसान भाषा में:
+मान लीजिए आपको 1 से 5 तक नंबर प्रिंट करने हैं। जब तक नंबर 5 तक नहीं पहुँचता, तब तक loop चलता रहेगा।
 --------------------------------------
 count=1
 
@@ -103,8 +159,158 @@ do
 done
 ./loop.sh
 
+STEP 2 >>>>>
+मान लीजिए आपको पानी की टंकी भरनी है। जब तक टंकी 100% नहीं भरती, पानी भरते रहना है।
+nano while-loop.py
+water = 0
+
+while water < 100:
+    water = water + 20
+    print("Water level:", water)
+
+JENKINS CHECK PYTHON SCRIPT 
+[Jenkins service check करेगी], [अगर Jenkins running है, तो success message देगी]
+[अगर Jenkins बंद है, तो 5 सेकंड इंतजार करेगी] , [फिर दोबारा check करेगी] ,[Jenkins active होने पर break loop बंद कर देगा] 
+
+nano jenkin.py
+import subprocess
+import time
+
+while True:
+
+    result = subprocess.run(
+        ["systemctl", "is-active", "--quiet", "jenkins"]
+    )
+
+    if result.returncode == 0:
+        print("Jenkins service is running")
+        break
+
+    else:
+        print("Jenkins is not running. Checking again...")
+        time.sleep(5)
+
 6. Functions   =  A function is a reusable block of commands
 --------------    Instead of writing the same commands again and again, put them inside a function
+**********************************************************************************************************************************
+Function का मतलब है किसी काम को करने के लिए कोड का एक समूह (Group of Code), जिसे हम जरूरत पड़ने पर बार-बार इस्तेमाल कर सकते हैं।
+
+आसान भाषा में समझिए:
+
+मान लीजिए आप रोज सुबह चाय बनाते हैं।
+
+चाय बनाने के Steps:
+1. पानी गर्म करना।
+2. चायपत्ती डालना।
+3. चीनी डालना।
+4. दूध डालना।
+5. चाय तैयार करना।
+
+अब मान लीजिए आपको रोज 3 बार चाय बनानी है। क्या आप हर बार सभी Steps नए सिरे से लिखेंगे?
+
+नहीं! आप एक बार चाय बनाने का तरीका तैयार करेंगे और जब जरूरत होगी, उसे दोबारा इस्तेमाल करेंगे।
+Python में इसी को Function कहते हैं।
+nano function1.py
+def hello():
+    print("Hello Aarush")
+    print("Welcome to Python")
+
+hello()
+python3 function.py
+
+अब एक-एक लाइन समझिए:
+Code	हिंदी में मतलब
+def	Function बनाने के लिए
+hello()	Function का नाम
+print()	Message दिखाने के लिए
+hello()	Function को चलाने (Call करने) के लिए
+
+ध्यान दीजिए: केवल Function बनाने से वह Execute नहीं होता। उसे चलाने के लिए Function Call करना पड़ता है।
+>>Function में Arguments क्या होते हैं?
+Arguments का मतलब है Function को बाहर से जानकारी (Data) देना।
+
+nano fun1.py
+def student(name):
+    print("My name is", name)
+
+student("Aarush")
+student("Rahul")
+student("Ravi")
+
+pyhton3  fun1.py
+
+>>Function में दो Arguments का Example
+nano fun2.py
+def employee(name, salary):
+
+    print("Employee Name:", name)
+    print("Employee Salary:", salary)
+
+employee("Aarush", 50000)
+employee("Rahul", 40000)
+
+python3 fun2.py
+
+>>Return क्या होता है?
+return का इस्तेमाल Function से कोई Result वापस पाने के लिए किया जाता है।
+
+nano fun3.py
+def add(a, b):
+
+    result = a + b
+
+    return result
+
+total = add(10, 20)
+
+print(total)
+
+python3 fun3.py
+
+समझिए:
+1. Function को 10 और 20 दिए।
+2. Python ने दोनों नंबर जोड़े।
+3. return ने Result वापस किया।
+4. print(total) ने 30 दिखाया।
+याद रखिए:
+- print() = स्क्रीन पर दिखाता है।
+- return = Function से Result वापस देता है।
+
+>>मान लीजिए आपको Ubuntu Server पर Disk Usage Check करना है।
+nano disk.py
+
+import shutil
+
+def check_disk():
+
+    total, used, free = shutil.disk_usage("/")
+
+    usage = (used / total) * 100
+
+    print("Total Disk:", round(total / (1024**3), 2), "GB")
+
+    print("Used Disk:", round(used / (1024**3), 2), "GB")
+
+    print("Free Disk:", round(free / (1024**3), 2), "GB")
+
+    print("Disk Usage:", round(usage, 2), "%")
+
+    if usage >= 80:
+        print("WARNING: Disk usage is high")
+
+    else:
+        print("Disk usage is normal")
+
+
+check_disk()
+
+
+python3 disk.py
+
+
+----------------------------------------------------------------------
+ 
+
 vim function.sh
 hello()
 {
@@ -130,6 +336,18 @@ restart_apache
 ./apache2.sh
 
 7. Arguments   =  Arguments allow you to give information to a script from the command line
+********************************************************************************************
+Python में जब हम किसी Function को Call करते समय कोई Value देते हैं, तो उस Value को Argument कहते हैं।
+--
+आसान भाषा में:
+
+मान लीजिए आप किसी दुकान पर जाते हैं और दुकानदार से कहते हैं:
+- मुझे एक चाय चाहिए।
+- मुझे एक कॉफी चाहिए।
+यहाँ चाय और कॉफी आपकी दी हुई जानकारी हैं।
+
+Python Function में भी हम इसी तरह Values देते हैं।
+
 -----------------------------------------
 vim test.sh
 #!/bin/bash
@@ -174,6 +392,15 @@ Total arguments: 2
 
 8. Exit Codes
 ----------------------------
+Exit Code का मतलब है: जब कोई Command या Script Execute होकर खत्म होती है, तो वह Operating System को एक Number देती है। यह Number बताता है कि काम सफल हुआ या असफल।
+
+आसान भाषा में समझिए:
+
+मान लीजिए आपने किसी कंपनी में एक काम दिया।
+- काम सफलतापूर्वक पूरा हुआ → Success
+- काम पूरा नहीं हुआ → Failed
+
+
 Every Linux command returns an exit code
 0     = SUCCESS
 non-0 = ERROR/FAILURE
