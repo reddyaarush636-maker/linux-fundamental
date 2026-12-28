@@ -146,15 +146,63 @@ du -sh * = check file consume storage
 UBUTNU STORE [ CREATE SIMPE STORE > PERMANENT MOUNT > CREATE LVM]
 --------------
 $HOW TO CREATE SIMPE STORAGE OF UBUNTU
-STEP1- lsblk [sda2 50GB]    = check the storage
+>>if create partition first 5 GB unlacated space create 
+#sudo apt update 
+# apt install gparted       = this command through create 5GB unlocated
+1. Restart your computer.
+2. Boot using Ubuntu Bootable USB.
+3. Select Try Ubuntu (not Install Ubuntu).
+4. Open Ubuntu Desktop.
+
+--Free space preceding 0
+--New size  46078
+--free space following  5120
+
+**************************************
+>> Manual ubuntu disk format 
++ 500 Mb  
+use as: VFAT
+
++ 3500 MB 
+use as:swap
+
++ full selete
+use as: ext4
+mount point  /
+
+
+STEP1- lsblk [sda2 50GB]    = check the storage        [sdb = secondary drive]
 STEP11- sudo fdisk -l /dev/sda   = check the primary storage 
 STEP2- sudo fdisk -l       = check partition information
 STEP3- sudo fdisk /dev/sda2  = create the partition 
 STEP4- [TYPE -M = SHOW CREATE PARTITION LATER] N - create new partion 
        p - primary  - enter - enter  - enter  - +5G   = create done 
        w = save 
+       
 
 #partprobe = इसका काम है Kernel को बताना कि Disk के Partition Table में कोई बदलाव हुआ है।
+
+/boot/efi 1-2GB
+/swap 1GB
+/root 108GB
+
+{SSD}  ext4
+120GB              ******************************
+                       /home
+                        HDD 1TB   ext4
+                   ************************************     
+
+/boot/efi  2gb FAT32    UBUNTU BOOT 
+/SWAP      1GB LINUX SWAP  RAM KI KOMI ATIRICK VM
+/ROOT     100GB  EXT4    UBUNTU OS 
+
+
+/BOOT/EFI  PARTITION = HELP OF BOOT UBUNTU SERVER 
+/SWAP PARTION WORK UBUNRU VIRTUAL MEMORI 
+
+
+जब RAM पर ज्यादा Load पड़ता है, Linux कुछ कम इस्तेमाल होने वाले Memory Pages को Swap में भेज सकता है।
+
 
 Command	काम
 n	 New partition
