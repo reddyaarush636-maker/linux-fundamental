@@ -154,6 +154,8 @@ STEP4- [TYPE -M = SHOW CREATE PARTITION LATER] N - create new partion
        p - primary  - enter - enter  - enter  - +5G   = create done 
        w = save 
 
+#partprobe = इसका काम है Kernel को बताना कि Disk के Partition Table में कोई बदलाव हुआ है।
+
 Command	काम
 n	 New partition
 p	 Primary partition
