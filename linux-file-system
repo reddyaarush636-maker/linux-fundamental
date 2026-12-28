@@ -142,6 +142,25 @@ df -h /   = check only main ubuntu storage
 free -h  = show free ram storage 
 du -sh * = check file consume storage 
 
+*****************************************************************
+UBUTNU STORE [ CREATE SIMPE STORE > PERMANENT MOUNT > CREATE LVM]
+--------------
+$HOW TO CREATE SIMPE STORAGE OF UBUNTU
+STEP1- lsblk [sda2 50GB]    = check the storage
+STEP2- sudo fdisk -l       = check partition information
+STEP3- sudo fdisk /dev/sda2  = create the partition 
+STEP4- [TYPE -M = SHOW CREATE PARTITION LATER] N - create new partion 
+       p - primary  - enter - enter  - enter  - +5G   = create done 
+       w = save 
+
+Command	काम
+n	 New partition
+p	 Primary partition
+d	 Delete partition
+t	 Change partition type
+w	 Save changes
+q	 Exit without saving       
+
 
 user  | group |  permission | umask 
 --------------------------------------------------------
