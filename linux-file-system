@@ -147,6 +147,7 @@ UBUTNU STORE [ CREATE SIMPE STORE > PERMANENT MOUNT > CREATE LVM]
 --------------
 $HOW TO CREATE SIMPE STORAGE OF UBUNTU
 STEP1- lsblk [sda2 50GB]    = check the storage
+STEP11- sudo fdisk -l /dev/sda   = check the primary storage 
 STEP2- sudo fdisk -l       = check partition information
 STEP3- sudo fdisk /dev/sda2  = create the partition 
 STEP4- [TYPE -M = SHOW CREATE PARTITION LATER] N - create new partion 
