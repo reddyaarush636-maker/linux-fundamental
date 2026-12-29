@@ -241,7 +241,66 @@ p	 Primary partition
 d	 Delete partition
 t	 Change partition type
 w	 Save changes
-q	 Exit without saving       
+q	 Exit without saving  
+
+*************************************************************
+## LVM CREATION [logical valume manager]
+Ubuntu Linux में LVM का इस्तेमाल हार्ड डिस्क की जगह (Storage) को आसानी से बाँटने, बढ़ाने और व्यवस्थित करने के लिए किया जाता है।
+
+1. LVM की जरूरत क्यों पड़ती है?
+मान लीजिए आपके कंप्यूटर में 100 GB की हार्ड डिस्क है।
+
+आपको इसे इस प्रकार बाँटना है:
+Partition	             जगह	काम
+Root /	             40 GB	Ubuntu और सॉफ्टवेयर
+Home /home	         40 GB	आपकी निजी फाइलें
+Swap	               4 GB	अतिरिक्त वर्चुअल मेमोरी
+खाली जगह	           16 GB	भविष्य में इस्तेमाल
+
+अब मान लीजिए कुछ दिनों बाद Root में जगह कम पड़ गई।
+
+आप Root को 40 GB से बढ़ाकर 50 GB करना चाहते हैं।
+
+LVM में उपलब्ध खाली जगह का इस्तेमाल करके ऐसा करना आसान हो सकता है।
+
+[LVM के तीन मुख्य भाग]
+PV phisical volume /dev/sda3   असली हार्ड डिस्क या उसका पार्टिशन
+VG – Volume Group अलग-अलग PV की जगह को मिलाकर एक बड़ा स्टोरेज पूल बनाना।
+LV – Logical Volume VG में से जरूरत के अनुसार अलग-अलग वॉल्यूम बनाना।
+PV = जमीन
+VG = जमीन का बड़ा प्लॉट
+LV = प्लॉट के अंदर बनाए गए अलग-अलग कमरे।
+
+@@ Practical
+lsblk 
+pvs  = check phisical volume 
+vgs  = check volume group 
+lvs  = check logical volume 
+
+lsblk -f = information filesystem 
+findmnt /dev/sda5  = check proper mount information 
+umount /mnt/data  = please unmount partition 
+lsblk    = check umount 
+wipefs -n /dev/sda5  = old filesystem information 
+pvcreate /dev/sda5   y = phisical volume create 
+vgcreate muna /dev/sda5 = create volume group 
+lvcreate -L 5G -n     munalv     muna      = create logical valume 
+                    lv name     vg name 
+mkfs.ext4  /dev/muna/munalv  = crate a file system 
+mkdir -p /mnt/munalvm    = create mount dir 
+mount /dev/muna/munalv  /mnt/munalvm  = mount LVM 
+pvs 
+vgs 
+lvs 
+lsblk 
+df -hT 
+mkdir -p /mnt/munalvm/data  = LVM new dir 
+echo "My Ubuntu LVM is working" | sudo tee /mnt/munalvm/data/lvm.txt = write lvm text 
+cat /mnt/munalvm/data/lvm.txt   = see the LVM text file 
+tree /mnt/munalvm  = lvm tree structure check 
+df -hT /mnt/munalvm  = LVM storage check 
+umount /mnt/munalvm  = umount LVM 
+mount /dev/mapper/muna-munalv /mnt/munalvm  = mount LVM 
 
 
 user  | group |  permission | umask 
