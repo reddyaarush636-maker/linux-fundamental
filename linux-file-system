@@ -165,6 +165,19 @@ FILE SYSTEM:- EXT4
 LABEL:- DATA   & ALL SELECT BYDEFAULT
 CLICK GREEN TICK > APPLY > TAKE SOME TIME 
 
+***************************************
+Ubuntu Root Partition Mount
+---------------------------------
+lsblk -f   = check the mount partition 
+mkdir -p /mnt/ubuntu
+mount /dev/sda3 /mnt/ubuntu
+
+EFI Partition Mount
+--------------------
+mkdir -p /mnt/ubuntu/boot/efi
+mount /dev/sda1 /mnt/ubuntu/boot/efi
+
+
 
 **************************************
 >> Manual ubuntu disk format 
