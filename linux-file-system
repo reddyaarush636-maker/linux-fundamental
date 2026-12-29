@@ -168,7 +168,7 @@ CLICK GREEN TICK > APPLY > TAKE SOME TIME
 ***************************************
 Ubuntu Root Partition Mount
 ---------------------------------
-lsblk -f   = check the mount partition 
+lsblk -f   = check all the mount partition 
 mkdir -p /mnt/ubuntu
 mount /dev/sda3 /mnt/ubuntu
 
@@ -177,6 +177,16 @@ EFI Partition Mount
 mkdir -p /mnt/ubuntu/boot/efi
 mount /dev/sda1 /mnt/ubuntu/boot/efi
 
+5 GB partition को EXT4 में Format करें
+-----------------------------------------
+sudo mkfs.ext4 -L DATA /dev/sda5  = first disk format 
+>5GB partition mount 
+sudo mkdir -p /mnt/data    = first create mount dir
+mount /dev/sda5 /mnt/data   = permanent mount 
+df -h  = check mount 
+touch /mnt/data/test.txt    = data partition under create file
+ls -l /mnt/data      = check file on partition 
+umount /mnt/data     = unmount partition 
 
 
 **************************************
