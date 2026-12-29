@@ -158,6 +158,14 @@ $HOW TO CREATE SIMPE STORAGE OF UBUNTU
 --New size  46078
 --free space following  5120
 
+$$ select 5GB unlocated space > R CLICK > NEW PARTITION 
+CREATE AS :- PRIMARY PARTITION 
+PARTITION NAME :- MUNA 
+FILE SYSTEM:- EXT4 
+LABEL:- DATA   & ALL SELECT BYDEFAULT
+CLICK GREEN TICK > APPLY > TAKE SOME TIME 
+
+
 **************************************
 >> Manual ubuntu disk format 
 + 500 Mb  
